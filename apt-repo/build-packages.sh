@@ -7,9 +7,10 @@
 # - Once the repository exists, dependencies are downloaded from it (`build-package.sh -I`) when
 #   it has the exact version termux-packages wants, and built otherwise.
 # - Packages are built one at a time, so one that fails doesn't stop the others. A build that
-#   failed to download sources is tried again. No package is started after the deadline, and a
-#   running build is stopped at it, so whatever was built in time can still be uploaded before
-#   the job time limit.
+#   failed to download sources is tried once more: termux_download has already retried each
+#   download for up to 9 minutes by then. It isn't tried again for a download that an earlier
+#   package gave up on. No package is started after the deadline, and a running build is stopped
+#   at it, so whatever was built in time can still be uploaded before the job time limit.
 # - build-package.sh breaks a dependency cycle by installing the previous version of a package in
 #   it from the repository, for example libmpg123 for ffmpeg (libmpg123 needs pulseaudio to build,
 #   which needs libsndfile, which needs libmpg123). When the repository doesn't have one yet, that
@@ -86,7 +87,7 @@ package_version() {
 		termux_extract_dep_info "$2" "packages/$2"' _ "$ARCH" "$1" 2>/dev/null | tail -n 1 | cut -d' ' -f2
 }
 
-declare -a BUILT=() SKIPPED=() FAILED=() NOT_STARTED=() CYCLES=()
+declare -a BUILT=() SKIPPED=() FAILED=() NOT_STARTED=() CYCLES=() GIVEN_UP=()
 for pkg in "${PACKAGES[@]}"; do
 	version="$(package_version "$pkg")"
 	published=true
@@ -108,7 +109,7 @@ for pkg in "${PACKAGES[@]}"; do
 	# the dependencies that were built already.
 	attempt=0 download_retries=0
 	while true; do
-		attempt=$(( attempt + 1 ))
+		attempt=$(( attempt + 1 )) url="" # the download that this attempt failed at
 		echo "::group::Building $pkg $version for $ARCH$([ "$attempt" -gt 1 ] && echo ", attempt $attempt")"
 		timeout --kill-after=120 "$remaining" ./scripts/run-docker.sh ./build-package.sh "${BUILD_ARGS[@]}" "$pkg" < /dev/null 2>&1 | tee "$RUNNER_TEMP_DIR/build.log"
 		status=${PIPESTATUS[0]}
@@ -130,12 +131,15 @@ for pkg in "${PACKAGES[@]}"; do
 			continue
 		fi
 		grep -qE "^Failed to download |Failed to download package repository metadata" "$RUNNER_TEMP_DIR/build.log" || break
+		url="$(sed -n 's|^Failed to download \(https\{0,1\}://.*\)$|\1|p' "$RUNNER_TEMP_DIR/build.log" | tail -n 1)"
+		[ -n "$url" ] && [[ " ${GIVEN_UP[*]} " == *" $url "* ]] && break
 		download_retries=$(( download_retries + 1 ))
 		remaining=$(( DEADLINE - $(date +%s) - 120 ))
-		[ "$download_retries" -le 3 ] && [ "$remaining" -gt 600 ] || break
+		[ "$download_retries" -le 1 ] && [ "$remaining" -gt 600 ] || break
 		echo "::warning::Building $pkg for $ARCH failed to download sources, trying again in 2 minutes"
 		sleep 120
 	done
+	[ "$status" -ne 0 ] && [ -n "$url" ] && GIVEN_UP+=("$url")
 	minutes=$(( ($(date +%s) - start) / 60 ))
 	if [ "$status" -eq 0 ]; then
 		echo "Built $pkg $version in $minutes min"
