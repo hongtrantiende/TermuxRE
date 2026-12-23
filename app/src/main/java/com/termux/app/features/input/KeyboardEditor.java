@@ -21,6 +21,8 @@ public final class KeyboardEditor {
     private String style;
     private LinearLayout rows;
     private ExtraKeysView preview;
+    /** Says what "Add SHIFT key" did, below its button. */
+    private TextView shiftNote;
 
     private KeyboardEditor(TermuxActivity a) {
         activity = a;
@@ -103,6 +105,14 @@ public final class KeyboardEditor {
         TextView help = new TextView(activity);
         help.setText(activity.getString(com.termux.R.string.feature_input_keyboard_help));
         content.addView(help);
+        InputUi.button(
+                activity,
+                content,
+                activity.getString(com.termux.R.string.feature_input_keyboard_add_shift),
+                this::addShift);
+        shiftNote = new TextView(activity);
+        shiftNote.setVisibility(android.view.View.GONE);
+        content.addView(shiftNote);
         rows = InputUi.column(activity);
         content.addView(rows);
         InputUi.button(
@@ -206,6 +216,39 @@ public final class KeyboardEditor {
                     activity.getString(com.termux.R.string.feature_input_keyboard_invalid),
                     e);
         }
+    }
+
+    /**
+     * Add a SHIFT key to the layout in the editor. Like every other change it is shown in the
+     * preview and only written to the file by "Save and reload".
+     */
+    private void addShift() {
+        String note;
+        try {
+            if (KeyboardLayouts.hasKey(matrix, "SHIFT")) {
+                note = activity.getString(com.termux.R.string.feature_input_keyboard_shift_present);
+            } else if (KeyboardLayouts.isDefault(matrix)) {
+                // The default rows keep their width, so the keys keep their size.
+                matrix = new JSONArray(KeyboardLayouts.DEFAULT_WITH_SHIFT);
+                note =
+                        activity.getString(
+                                com.termux.R.string.feature_input_keyboard_shift_added_default);
+            } else {
+                int row = KeyboardLayouts.addAfterModifiers(matrix, "SHIFT");
+                note =
+                        activity.getString(
+                                com.termux.R.string.feature_input_keyboard_shift_added, row + 1);
+            }
+        } catch (JSONException e) {
+            InputUi.error(
+                    activity,
+                    activity.getString(com.termux.R.string.feature_input_keyboard_invalid),
+                    e);
+            return;
+        }
+        shiftNote.setText(note);
+        shiftNote.setVisibility(android.view.View.VISIBLE);
+        render();
     }
 
     private void edit(JSONArray row, int initialIndex) {
