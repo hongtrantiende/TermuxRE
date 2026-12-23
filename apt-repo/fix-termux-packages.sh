@@ -20,6 +20,8 @@
 #     dialog sources that termux-tools needs. invisible-island.net is the site it mirrors.
 #   - xorg.freedesktop.org sometimes can't be reached from GitHub Actions runners, for example
 #     for util-macros. www.x.org has the same files on another host.
+#   - kerberos.org often can't be reached from GitHub Actions runners, for example for krb5, which
+#     openssh, rsync and dnsutils need. web.mit.edu has the same files.
 # - termux-tools' configure takes the app package name and paths from environment variables
 #   that termux-packages doesn't export, and falls back to com.termux, so pkg, login and other
 #   scripts used /data/data/com.termux paths (only their shebangs were fixed). They are exported
@@ -89,6 +91,8 @@ termux_download() {
 		alternative="https://invisible-island.net/archives/${BASH_REMATCH[1]}"
 	elif [[ "$url" =~ ^https://xorg\.freedesktop\.org/(releases|archive)/(.+)$ ]]; then
 		alternative="https://www.x.org/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}"
+	elif [[ "$url" =~ ^https://kerberos\.org/dist/(.+)$ ]]; then
+		alternative="https://web.mit.edu/kerberos/dist/${BASH_REMATCH[1]}"
 	fi
 	if [[ -n "$alternative" && "$checksum" =~ ^[0-9a-f]{64}$ ]]; then
 		echo "Trying $alternative instead"
@@ -126,7 +130,7 @@ termux_download() {
 	return $status
 }
 EOF
-echo "termux_download falls back to kernel.googlesource.com, archive.apache.org, invisible-island.net and www.x.org"
+echo "termux_download falls back to kernel.googlesource.com, archive.apache.org, invisible-island.net, www.x.org and web.mit.edu"
 
 ### command-not-found database
 CNF=packages/command-not-found/build.sh
