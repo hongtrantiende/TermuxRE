@@ -31,7 +31,7 @@ add_archive() {
         return
     fi
     name=$("$P/bin/dpkg-deb" -f "$deb" Package)
-    case "$name" in termux-*|apt|dpkg|command-not-found)
+    case "$name" in termux-*|apt|dpkg|command-not-found|x11-repo|tur-repo)
         echo "Official compatibility: refusing app-specific package $name" >&2; exit 1;;
     esac
     [[ -n "$work" ]] || work=$(mktemp -d "$P/tmp/termux-re-compat.XXXXXXXX")

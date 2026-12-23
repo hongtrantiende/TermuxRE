@@ -23,6 +23,9 @@ python python-pip python-ensurepip-wheels make git openssh rsync vim zsh tmux ht
 ncurses-utils curl wget openssl-tool zip file tree jq which mandoc proot proot-distro
 # Small everyday tools, under 4 MB together.
 micro fzf ripgrep fd ncdu termux-services sqlite bc nnn netcat-openbsd
+# Add the official X11 repository and the Termux User Repository through the app's official packages
+# compatibility layer, see docs/official-packages.md. A few KB, the same package for every architecture.
+x11-repo tur-repo
 
 [aarch64 arm]
 # Node.js (nodejs-lts 20 MB with libicu, npm 2 MB).
