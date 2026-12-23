@@ -52,6 +52,11 @@
 #     subpackages that nothing asked for, like aomenc of aom-tools. After the dependencies are
 #     installed, targets with missing files are no longer checked, so only a build that uses
 #     such a file fails.
+# - maturin 1.17.0 (2026-12-22) picks the build machine's Python instead of the cross Python of
+#   termux-packages, so Rust Python modules like python-cryptography failed with "is not a valid
+#   python interpreter" and an x86_64 Linux target. Packages that install maturin for the cross
+#   build without a version get maturin < 1.17, the last one that worked. Remove this once
+#   termux-packages pins or adapts to a newer maturin.
 #
 # Usage: fix-termux-packages.sh <termux-packages dir>
 
@@ -301,6 +306,16 @@ termux_re_build_needed_subpackage() {
 }
 EOF
 echo "A package with a needed subpackage that can't be downloaded is built from source"
+
+### maturin for cross builds of Python modules
+MATURIN_SPEC="'maturin<1.17'"
+pinned=0
+while IFS= read -r build_sh; do
+	# Only a bare maturin, not one that the package already restricts to some version.
+	sed -i -E "/^TERMUX_PKG_PYTHON_CROSS_BUILD_DEPS=/s/(^TERMUX_PKG_PYTHON_CROSS_BUILD_DEPS=\"|, )maturin(,|\")/\1$MATURIN_SPEC\2/" "$build_sh"
+	grep -qF "$MATURIN_SPEC" "$build_sh" && pinned=$((pinned + 1))
+done < <(grep -lE '^TERMUX_PKG_PYTHON_CROSS_BUILD_DEPS=.*(^|[" ,])maturin[,"]' packages/*/build.sh x11-packages/*/build.sh root-packages/*/build.sh 2>/dev/null || true)
+echo "Python modules built with maturin use maturin < 1.17 ($pinned packages)"
 
 ### termux-tools paths
 TOOLS=packages/termux-tools/build.sh
