@@ -32,13 +32,15 @@ drop_source() {
 }
 
 # The pins of an official repository. App-specific packages never come from it. x11-repo and
-# tur-repo don't either: the official ones add their sources without this layer. The command of the
-# Termux:X11 app is an exception, as it does not depend on the app that runs it. The first pin that
-# names a package counts.
+# tur-repo don't either: the official ones add their sources without this layer.
+# There are two exceptions, which our repository does not have. termux-x11-nightly is the command of
+# the Termux:X11 app, which does not depend on the app that runs it. termux-api can't reach the
+# Termux:API app from here, but Xfce, KDE and most other desktops depend on it through upower, and
+# work without that app like in Termux. The first pin that names a package counts.
 pin() {
     cat <<PINS
 
-Package: termux-x11-nightly
+Package: termux-api termux-x11-nightly
 Pin: origin $1
 Pin-Priority: 500
 

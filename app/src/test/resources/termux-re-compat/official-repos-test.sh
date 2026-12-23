@@ -56,7 +56,7 @@ pinned() {
     grep -A2 -Fx 'Package: termux-* apt dpkg command-not-found x11-repo tur-repo' "$pins" | grep -A1 -Fx "Pin: origin $1" | grep -qFx 'Pin-Priority: -1' &&
         grep -A2 -Fx 'Package: *' "$pins" | grep -A1 -Fx "Pin: origin $1" | grep -qFx 'Pin-Priority: 500' &&
         # Only an exception if apt reads it before the pin of termux-*.
-        [[ $(grep -B1 -Fx "Pin: origin $1" "$pins" | grep '^Package: ' | head -n 1) == 'Package: termux-x11-nightly' ]]
+        [[ $(grep -B1 -Fx "Pin: origin $1" "$pins" | grep '^Package: ' | head -n 1) == 'Package: termux-api termux-x11-nightly' ]]
 }
 no_layer_files() {
     local left
