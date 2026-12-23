@@ -14,6 +14,7 @@ import android.view.WindowManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.termux.BuildConfig;
 import com.termux.R;
+import com.termux.app.features.packages.OfficialPackages;
 import com.termux.shared.file.FileUtils;
 import com.termux.shared.termux.crash.TermuxCrashUtils;
 import com.termux.shared.termux.file.TermuxFileUtils;
@@ -282,6 +283,9 @@ final class TermuxInstaller {
 
                     // Recreate env file since termux prefix was wiped earlier
                     TermuxShellEnvironment.writeEnvironmentToFile(appContext);
+
+                    // The app start was too early for this, without a prefix
+                    OfficialPackages.refreshInBackground(appContext);
 
                     onBootstrapInstallSucceeded();
 

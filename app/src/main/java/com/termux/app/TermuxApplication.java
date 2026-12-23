@@ -96,7 +96,7 @@ public class TermuxApplication extends Application {
 
         if (isTermuxFilesDirectoryAccessible) {
             TermuxShellEnvironment.writeEnvironmentToFile(this);
-            // Bring the official packages layer staged by an older version of the app up to date.
+            // Stage the official packages layer, or bring the copy of an older version of the app up to date.
             OfficialPackages.refreshInBackground(this);
         }
     }
