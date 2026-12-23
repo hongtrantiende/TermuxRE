@@ -251,8 +251,9 @@ jobs:
 
   publish:
     needs: [setup, build]
-    # Publish what was built even if some packages failed.
-    if: ${{ !cancelled() && inputs.publish != false && needs.setup.result == 'success' }}
+    # Publish what was built even if some packages failed. Scheduled runs have no inputs, and
+    # `inputs.publish != false` is false for them, since GitHub compares null and false as 0.
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.publish) && needs.setup.result == 'success' }}
     permissions:
       contents: read
       pages: write
