@@ -49,6 +49,10 @@
     <string name="feature_input_toolbar_editor_title">Terminal toolbar</string>
     <string name="feature_input_keyboard_help">Live preview above. Tap a key below to edit its key, macro, text or swipe-up popup.</string>
     <string name="feature_input_keyboard_add_row">Add row</string>
+    <string name="feature_input_keyboard_add_shift">Add SHIFT key</string>
+    <string name="feature_input_keyboard_shift_added_default">SHIFT is now next to ALT. Both rows still have seven keys: PGDN moved to a swipe up on PGUP. Tap Save and reload to use it.</string>
+    <string name="feature_input_keyboard_shift_added">SHIFT was added to row %1$d. Tap it below to move or remove it. Tap Save and reload to use it.</string>
+    <string name="feature_input_keyboard_shift_present">This keyboard already has a SHIFT key.</string>
     <string name="feature_input_keyboard_title">Custom keyboard</string>
     <string name="feature_input_keyboard_save">Save and reload</string>
     <string name="feature_input_keyboard_add_key">Add key</string>
