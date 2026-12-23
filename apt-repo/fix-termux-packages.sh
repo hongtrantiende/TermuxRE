@@ -41,6 +41,17 @@
 #   building libxft (for git through tk) failed with "libX11.la is not a valid libtool archive".
 #   After the dependencies are installed, a missing .la file named in another one is replaced by
 #   the -l flag of its library, which is all that libtool needs from it.
+# - The repository only has the packages that were asked for and their runtime dependencies, not
+#   the other subpackages of a package, like -static or -tools ones. When it has a package but not
+#   one of its subpackages, build-package.sh -I downloads the package, which marks it as built, and
+#   then skips building it for the subpackage, so the subpackage's files stay missing: libheif
+#   (for w3m and php) needs libaom-static, and CMake stopped at "libaom.a does not exist".
+#   - When the package being built depends on a subpackage that can't be downloaded, its
+#     package's downloaded files are removed, and it is built from source instead.
+#   - CMake import files check that every file of a package's targets exists, including those of
+#     subpackages that nothing asked for, like aomenc of aom-tools. After the dependencies are
+#     installed, targets with missing files are no longer checked, so only a build that uses
+#     such a file fails.
 #
 # Usage: fix-termux-packages.sh <termux-packages dir>
 
@@ -181,6 +192,7 @@ eval "termux_re_la_upstream_$(declare -f termux_step_get_dependencies)"
 termux_step_get_dependencies() {
 	termux_re_la_upstream_termux_step_get_dependencies "$@"
 	termux_re_fix_libtool_archives
+	termux_re_fix_cmake_import_checks
 }
 
 termux_re_fix_libtool_archives() {
@@ -199,8 +211,96 @@ termux_re_fix_libtool_archives() {
 	done
 	return 0
 }
+
+# CMake import files have a "list(APPEND _cmake_import_check_files_for_<target> <files>)" line for
+# each target, and stop the configure step if one of the files doesn't exist. Targets with missing
+# files are removed from the list of those to check.
+termux_re_fix_cmake_import_checks() {
+	local file target files path
+	while IFS= read -r file; do
+		while read -r target files; do
+			while IFS= read -r path; do
+				path="${path//\"/}"
+				path="${path/'${_IMPORT_PREFIX}'/$TERMUX_PREFIX}"
+				[ -e "$path" ] && continue
+				sed -i "/^list(APPEND _cmake_import_check_targets ${target//./\\.} )$/d" "$file"
+				echo "Termux RE: $(basename "$file") checks for the missing $(basename "$path"), not checking $target"
+				break
+			done < <(grep -o '"[^"]*"' <<< "$files")
+		done < <(sed -n 's/^list(APPEND _cmake_import_check_files_for_\([^ ]*\) \(.*\))$/\1 \2/p' "$file")
+	done < <(grep -rlF --include='*.cmake' 'list(APPEND _cmake_import_check_files_for_' \
+		"$TERMUX_PREFIX/lib" "$TERMUX_PREFIX/share" 2>/dev/null)
+	return 0
+}
 EOF
 echo "Libtool archives that name missing ones use -l flags instead"
+echo "CMake import files don't check for missing files of dependencies"
+
+### Needed subpackages that the repository doesn't have
+DEB_DOWNLOAD=scripts/build/termux_download_deb_pac.sh
+grep -q '^termux_download_deb_pac() {' "$DEB_DOWNLOAD" || fail "termux_download_deb_pac not found in $DEB_DOWNLOAD"
+grep -q 'termux_re_upstream_termux_download_deb_pac' "$DEB_DOWNLOAD" && fail "$DEB_DOWNLOAD is already patched"
+# The function relies on these parts of the build scripts.
+grep -qF 'termux_download_deb_pac $PKG $DEP_ARCH $DEP_VERSION' "$DEPS" || fail "$DEPS no longer calls termux_download_deb_pac with the version"
+grep -q '^termux_check_package_in_building_packages_list() {' build-package.sh || \
+	fail "termux_check_package_in_building_packages_list not found in build-package.sh"
+cat >> "$DEB_DOWNLOAD" <<'EOF'
+
+# Termux RE: added by apt-repo/fix-termux-packages.sh of the Termux RE app repository. A package
+# whose subpackage is needed but can't be downloaded is built from source, see there.
+eval "termux_re_upstream_$(declare -f termux_download_deb_pac)"
+termux_download_deb_pac() {
+	termux_re_upstream_termux_download_deb_pac "$@" && return 0
+	local status=$?
+	termux_re_build_needed_subpackage "$1" "$3"
+	return $status
+}
+
+# Called when $1, at version $2, couldn't be downloaded, before its package is built for it. If
+# $1 is a subpackage that the package being built depends on, and its package was only downloaded,
+# removes the downloaded files and built markers, so that the package is really built.
+termux_re_build_needed_subpackage() {
+	local subpackage="$1" version="$2" dir parent="" name deb path
+	local -a names=()
+	tr ',|' '\n' <<< "${TERMUX_PKG_DEPENDS:-},${TERMUX_PKG_BUILD_DEPENDS:-}" | \
+		sed -e 's/(.*//' -e 's/[[:space:]]//g' | grep -xF -- "$subpackage" > /dev/null || return 0
+	for dir in "${TERMUX_PACKAGES_DIRECTORIES[@]}"; do
+		[ -f "$dir/$subpackage/build.sh" ] && return 0 # a package, not a subpackage
+		if [ -f "$dir/${subpackage%-static}/build.sh" ]; then
+			parent="${subpackage%-static}"
+		else
+			path="$(compgen -G "$dir/*/$subpackage.subpackage.sh")" || continue
+			parent="$(basename "$(dirname "${path%%$'\n'*}")")"
+		fi
+		break
+	done
+	[ -n "$parent" ] || return 0
+	# Built from source here already: all its files are installed.
+	compgen -G "$TERMUX_OUTPUT_DIR/${parent}_${version}_*.deb" > /dev/null && return 0
+	# It is being built right now: a dependency cycle, which building it again can't solve.
+	termux_check_package_in_building_packages_list "$dir/$parent" && return 0
+
+	echo "Termux RE: $subpackage is needed but not in the repository, building $parent from source"
+	names=("$parent" "$parent-static")
+	for path in "$dir/$parent"/*.subpackage.sh; do
+		[ -f "$path" ] && names+=("$(basename "$path" .subpackage.sh)")
+	done
+	for name in "${names[@]}"; do
+		# Without this, the build would keep files that the download left and that are up to date,
+		# and they would be missing from the new .deb files.
+		for deb in "$TERMUX_COMMON_CACHEDIR"-{"$TERMUX_ARCH",all}/"${name}_${version}"_{"$TERMUX_ARCH",all}.deb; do
+			[ -f "$deb" ] || continue
+			while IFS= read -r path; do
+				path="/${path#./}"
+				[[ "$path" == "$TERMUX_PREFIX"/* && "$path" != */ ]] && rm -f "$path"
+			done < <(ar p "$deb" data.tar.xz | tar -tJ)
+		done
+		rm -f "$TERMUX_BUILT_PACKAGES_DIRECTORY/$name"
+	done
+	return 0
+}
+EOF
+echo "A package with a needed subpackage that can't be downloaded is built from source"
 
 ### termux-tools paths
 TOOLS=packages/termux-tools/build.sh
