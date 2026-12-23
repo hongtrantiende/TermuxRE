@@ -425,12 +425,13 @@ The repository manager shows the APT source declarations configured on your devi
 - Refresh package lists after changing sources; edits create backups.
 - Select a configured mirror group, or choose **Open change-repo** to launch `termux-change-repo`.
 - Inspect trusted keys and their fingerprints with `gpg`.
+- Turn on **Official Termux packages (compatibility layer)** to install packages from the official Termux repository, rewritten for Termux RE. `pkg install x11-repo` and `pkg install tur-repo` add the official X11 repository and the Termux User Repository and turn it on. See [Official Termux packages](official-packages.md).
 
 **Shortcuts:** None.
 
 **Related settings:** Mirror selection runs `pkg --check-mirror update`. Repository changes affect the packages and updates shown by the package manager.
 
-**Limits:** A repository URL does not guarantee that its packages work in Termux RE. Official Termux repositories produce an explicit incompatibility warning; do not assume upstream Termux packages are compatible with this fork.
+**Limits:** A repository URL does not guarantee that its packages work in Termux RE. Official Termux repositories produce an explicit incompatibility warning; do not assume upstream Termux packages are compatible with this fork. Sources that belong to the compatibility layer can't be edited here; use its switch, or uninstall `x11-repo` or `tur-repo`.
 
 ### Package compatibility
 
