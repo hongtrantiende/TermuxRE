@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Settings search, see SettingsSearchIndex. -->
+    <!-- The title above the options found on a screen opened from another one, like "Termux:API › Debugging". -->
+    <string name="settings_search_screen_path">%1$s › %2$s</string>
+    <string name="settings_search_no_results">Không có cài đặt hay công cụ nào khớp với “%1$s”</string>
+
+
+
+    <!-- Appearance -->
+    <string name="feature_theme_settings_appearance">Giao diện</string>
+    <string name="feature_theme_studio_title">Theme Studio</string>
+    <string name="feature_theme_settings_preview_title">Xem trước trực tiếp</string>
+
+
+    <!-- Terminal -->
+    <string name="feature_theme_settings_terminal">Terminal</string>
+    <string name="feature_theme_settings_terminal_summary">Màn hình terminal, lề và cách hiển thị</string>
+    <string name="feature_theme_settings_keyboard">Bàn phím</string>
+    <string name="feature_theme_settings_keyboard_summary">Bàn phím ảo và nhập/xuất của terminal</string>
+    <string name="feature_terminal_paste_guard_header">Dán</string>
+    <string name="feature_terminal_paste_guard_enabled_title">Hỏi trước khi dán có rủi ro</string>
+    <string name="feature_terminal_paste_guard_enabled_on">Hỏi trước khi dán văn bản có ngắt dòng hoặc ký tự điều khiển, trừ khi chương trình hỗ trợ bracketed paste. (Mặc định)</string>
+    <string name="feature_terminal_paste_guard_enabled_off">Dán toàn bộ văn bản mà không hỏi.</string>
+    <string name="feature_terminal_prompt_marks_category">Tích hợp shell</string>
+    <string name="feature_terminal_prompt_marks_title">Đánh dấu prompt</string>
+    <string name="feature_terminal_prompt_marks_summary">Cho bash, zsh và fish đánh dấu prompt cùng kết quả của lệnh, để dùng các hành động Prompt trước, Prompt tiếp theo và Sao chép kết quả lệnh gần nhất. Áp dụng cho các phiên mới.</string>
+
+
+    <!-- Sessions -->
+    <string name="feature_theme_settings_sessions">Phiên</string>
+    <string name="settings_sessions_title">Phiên</string>
+    <string name="settings_sessions_summary">Lệnh khởi động, khôi phục phiên và thông báo của terminal</string>
+    <string name="feature_sessions_persistence_title">Giữ phiên</string>
+    <string name="feature_sessions_restore_sessions_title">Khôi phục phiên</string>
+    <string name="feature_sessions_restore_sessions_summary">Khi ứng dụng khởi động lại sau khi bị Android dừng, sau khi Thoát hoặc sau khi khởi động lại máy, hãy tạo lại các phiên kèm tên, không gian làm việc, hồ sơ và thư mục làm việc. Các chương trình đang chạy trước đó sẽ không được khôi phục.</string>
+    <string name="feature_sessions_save_transcripts_title">Lưu lịch sử terminal</string>
+    <string name="feature_sessions_save_transcripts_summary">Đồng thời lưu những dòng cuối của mỗi phiên và hiển thị chúng phía trên prompt đầu tiên của phiên được khôi phục. Lịch sử có thể chứa mật khẩu hoặc các bí mật khác đã hiển thị trong terminal. Dữ liệu này được lưu trong vùng nhớ riêng của ứng dụng.</string>
+    <string name="feature_sessions_transcript_lines_title">Số dòng lịch sử được lưu</string>
+    <string name="feature_sessions_clear_saved_history_title">Xoá lịch sử đã lưu</string>
+    <string name="feature_sessions_clear_saved_history_summary">Xoá lịch sử terminal đã lưu của mọi phiên</string>
+    <string name="feature_sessions_startup_title">Tự động hoá lúc khởi động</string>
+    <string name="feature_sessions_startup_commands_title">Lệnh khởi động</string>
+    <string name="feature_sessions_startup_commands_dialog_message">Được shell của mỗi phiên mới chạy, trước các lệnh khởi động của hồ sơ đó. Hãy dùng những lệnh chạy được trong shell của bạn, ví dụ cd ~/projects hoặc . ~/script.sh.</string>
+    <string name="feature_sessions_startup_info">Lệnh khởi động được bash, zsh, fish và sh chạy sau các tệp khởi động riêng của chúng, ví dụ ~/.bashrc, và những tệp đó không bị thay đổi. Chúng được lưu trong ~/.termux/re/. Phiên dự phòng và phiên do tiện ích khởi động sẽ không chạy các lệnh này.</string>
+    <string name="feature_sessions_profiles_title">Hồ sơ terminal</string>
+    <string name="feature_sessions_profiles_summary">Shell, thư mục làm việc, lệnh khởi động, màu sắc và cỡ chữ cho các phiên mới</string>
+    <string name="settings_profiles_summary">Shell, thư mục, lệnh khởi động và cỡ chữ cho các phiên mới</string>
+    <string name="feature_sessions_notifications_title">Thông báo của terminal</string>
+    <string name="feature_sessions_terminal_notifications_title">Thông báo từ chương trình</string>
+    <string name="feature_sessions_terminal_notifications_summary">Chương trình có thể hiển thị thông báo bằng mã thoát OSC 9 và OSC 777, ví dụ printf \'\\e]777;notify;Title;Body\\a\'. Thông báo chỉ hiện khi phiên đó không được hiển thị.</string>
+    <string name="feature_sessions_notify_long_commands_title">Thông báo khi lệnh chạy lâu kết thúc</string>
+    <string name="feature_sessions_notify_long_commands_summary">Với bash, zsh và fish trong các phiên mới: hiển thị thông báo khi một lệnh đã chạy ít nhất bằng khoảng thời gian tối thiểu kết thúc lúc phiên đó không được hiển thị. Các tệp dotfile của bạn không bị thay đổi.</string>
+    <string name="feature_sessions_notify_long_commands_seconds_title">Khoảng thời gian tối thiểu</string>
+    <string name="feature_sessions_notification_settings_title">Cài đặt thông báo</string>
+    <string name="feature_sessions_tile_title">Ô Phiên mới</string>
+    <string name="feature_sessions_tile_summary_add">Thêm một ô trong Quick Settings để bắt đầu phiên, giống nút Phiên mới</string>
+    <string name="feature_sessions_shortcuts_title">Lối tắt trên màn hình chính</string>
+    <string name="feature_sessions_shortcuts_summary">Nhấn giữ biểu tượng ứng dụng trên màn hình chính để bắt đầu một phiên theo hồ sơ: trước tiên là hồ sơ dùng cho Phiên mới, sau đó là các hồ sơ đầu tiên trong danh sách. Kéo một lối tắt ra màn hình chính để giữ nó ở đó.</string>
+
+
+    <!-- Packages -->
+    <string name="feature_theme_settings_packages">Gói</string>
+    <string name="settings_package_manager_title">Trình quản lý gói</string>
+    <string name="settings_package_manager_summary">Tìm, cài, gỡ và cập nhật gói</string>
+    <string name="settings_package_repositories_title">Kho gói</string>
+    <string name="settings_package_repositories_summary">Nguồn gói, mirror và các gói Termux chính thức</string>
+
+
+    <!-- Tools -->
+    <string name="settings_all_tools_title">Tất cả công cụ</string>
+    <string name="settings_all_tools_summary">Tìm kiếm, chia đôi màn hình, trình soạn bàn phím và thanh công cụ, quản lý tệp, SSH, Git, giám sát hệ thống và nhiều hơn nữa</string>
+
+
+    <!-- Permissions -->
+    <string name="feature_theme_settings_permissions">Quyền</string>
+    <string name="feature_theme_settings_permissions_summary">Quyền bộ nhớ và quyền của ứng dụng</string>
+
+
+    <!-- Advanced -->
+    <string name="feature_theme_settings_advanced">Nâng cao / Gỡ lỗi</string>
+    <string name="feature_theme_settings_advanced_summary">Nhật ký, báo cáo văng ứng dụng và gỡ lỗi</string>
+    <string name="feature_device_check_title">Kiểm tra thiết bị</string>
+    <string name="feature_device_check_settings_summary">Vì sao shell bị kết thúc bởi signal 9, và cách khắc phục</string>
+
+
+    <!-- Plugins and About -->
+    <string name="feature_theme_settings_plugins">Tiện ích</string>
+    <string name="feature_theme_settings_about">Giới thiệu</string>
+    <string name="settings_general_title">Chung</string>
+    <string name="settings_general_summary">Cách ứng dụng hoạt động, kiểm tra cập nhật và các cài đặt chung khác</string>
+
+</resources>

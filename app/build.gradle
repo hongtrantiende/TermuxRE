@@ -164,7 +164,7 @@ dependencies {
     coreLibraryDesugaring libs.desugar.jdk.libs
 }
 
-registerTermuxIdentityResources(["values/strings.xml", "xml/shortcuts.xml"])
+registerTermuxIdentityResources(["values/strings.xml", "values-vi/strings.xml", "xml/shortcuts.xml"])
 
 // Name APKs "termux-app_<tag>_<abi>.apk", where <tag> is TERMUX_APK_VERSION_TAG if set,
 // otherwise "<packageVariant>-<buildType>".

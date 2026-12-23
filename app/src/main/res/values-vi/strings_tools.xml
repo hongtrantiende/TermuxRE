@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_section_appearance">Giao diện</string>
+    <string name="tools_section_sessions">Phiên</string>
+    <string name="tools_section_terminal">Terminal</string>
+    <string name="tools_section_input">Bàn phím &amp; nhập liệu</string>
+    <string name="tools_section_packages">Gói</string>
+    <string name="tools_section_files">Tệp</string>
+    <string name="tools_section_developer">Công cụ cho lập trình viên</string>
+    <string name="tools_section_system">Hệ thống</string>
+    <string name="tools_search_hint">Tìm công cụ</string>
+    <string name="tools_no_matches">Không có công cụ nào khớp</string>
+</resources>

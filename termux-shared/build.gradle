@@ -50,7 +50,7 @@ android {
     }
 }
 
-registerTermuxIdentityResources(["values/strings.xml"])
+registerTermuxIdentityResources(["values/strings.xml", "values-vi/strings.xml"])
 
 dependencies {
     implementation libs.androidx.appcompat

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE resources [
+    <!ENTITY TERMUX_PACKAGE_NAME "com.termux.re">
+    <!ENTITY TERMUX_APP_NAME "Termux RE">
+    <!ENTITY TERMUX_API_APP_NAME "Termux:API">
+    <!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot">
+    <!ENTITY TERMUX_FLOAT_APP_NAME "Termux:Float">
+    <!ENTITY TERMUX_STYLING_APP_NAME "Termux:Styling">
+    <!ENTITY TERMUX_TASKER_APP_NAME "Termux:Tasker">
+    <!ENTITY TERMUX_WIDGET_APP_NAME "Termux:Widget">
+    <!ENTITY TERMUX_PREFIX_DIR_PATH "/data/data/com.termux.re/files/usr">
+    ]>
+
+<resources>
+
+    <string name="msg_directory_absolute_path">Đường dẫn tuyệt đối của %1$s: \"%2$s\"</string>
+
+
+
+    <!-- PackageUtils -->
+    <string name="error_app_not_installed_or_disabled_warning">Ứng dụng %1$s (%2$s) chưa được cài đặt hoặc đang bị tắt.</string>
+    <string name="error_get_package_context_failed_title">Không lấy được ngữ cảnh gói</string>
+    <string name="error_get_package_context_failed_message">Không lấy được ngữ cảnh gói cho gói \"%1$s\".
+        Có thể do ứng dụng này chưa được cài đặt hoặc có chữ ký APK khác với ứng dụng hiện tại.</string>
+    <string name="error_get_package_context_failed_help_url_message">Xem %1$s để biết thêm chi tiết.</string>
+    <string name="error_get_component_state_failed">Không lấy được trạng thái thành phần %1$s/%2$s</string>
+    <string name="error_enable_component_failed">Không bật được thành phần %1$s/%2$s</string>
+    <string name="error_disable_component_failed">Không tắt được thành phần %1$s/%2$s</string>
+
+
+
+    <!-- PermissionUtils -->
+    <string name="message_sudo_please_grant_permissions">Vui lòng cấp các quyền đang được yêu cầu</string>
+    <string name="error_failed_to_request_permissions">Không yêu cầu được quyền với mã yêu cầu %1$d: %2$s</string>
+    <string name="error_attempted_to_check_for_permissions_not_requested">Đã kiểm tra những quyền không được khai báo trong manifest của ứng dụng: %1$s</string>
+    <string name="error_attempted_to_ask_for_permissions_not_requested">Đã yêu cầu những quyền không được khai báo trong manifest của ứng dụng: %1$s</string>
+    <string name="error_has_not_requested_legacy_external_storage">Gói \"%1$s\" đang đặt targetSdkVersion %2$d và chạy trên Android SDK %3$d nhưng chưa bật requestLegacyExternalStorage trong manifest của ứng dụng</string>
+    <string name="msg_requires_dump_and_package_usage_stats_permissions">Cần quyền `DUMP` và `PACKAGE_USAGE_STATS`</string>
+    <string name="error_display_over_other_apps_permission_not_granted">%1$s cần
+        quyền \"Hiển thị trên các ứng dụng khác\" để khởi động activity và service từ nền trên Android >= 10.
+        Hãy cấp quyền trong Cài đặt Android -> Ứng dụng -> %1$s -> Nâng cao -> Hiển thị trên ứng dụng khác.
+        Tên quyền có thể khác nhau tuỳ thiết bị; chẳng hạn trên Xiaomi nó là
+        \"Hiển thị cửa sổ bật lên khi chạy nền\", hãy xem https://dontkillmyapp.com
+        để biết các vấn đề theo từng thiết bị.</string>
+
+
+
+    <!-- TermuxPluginUtils -->
+    <string name="error_allow_external_apps_ungranted">%1$s cần thuộc tính `allow-external-apps`
+        được đặt thành `true` trong tệp `%2$s`.</string>
+
+
+
+    <!-- ReportActivity -->
+    <string name="title_report_text">Nội dung báo cáo</string>
+    <string name="msg_report_truncated">**Báo cáo bị cắt**\n\nBáo cáo quá lớn để xem ở đây.
+        Hãy dùng tùy chọn `Lưu ra tệp` trong menu tùy chọn (3 dấu chấm ở góc trên bên phải) rồi mở bằng một ứng dụng soạn văn bản khác.\n\n##\n\n</string>
+
+
+
+    <!-- ShareUtils -->
+    <string name="title_share_with">Chia sẻ với</string>
+    <string name="title_open_url_with">Mở URL bằng</string>
+    <string name="msg_storage_permission_not_granted">Quyền truy cập bộ nhớ chưa được cấp.</string>
+    <string name="msg_file_saved_successfully">Đã lưu tệp %1$s thành công tại \"%2$s\"</string>
+
+
+
+    <!-- Shell -->
+    <string name="error_sending_sigkill_to_process">Gửi SIGKILL tới tiến trình theo yêu cầu của người dùng hoặc vì Android đang kết thúc dịch vụ thực thi</string>
+    <string name="error_executable_unset">Chưa đặt chương trình thực thi \"%1$s\" cho lệnh shell</string>
+    <string name="error_execution_cancelled">Việc thực thi đã bị huỷ vì dịch vụ thực thi đang bị kết thúc</string>
+    <string name="error_failed_to_execute_termux_session_command">Không thực hiện được lệnh phiên termux \"%1$s\"</string>
+    <string name="error_failed_to_execute_app_shell_command">Không thực hiện được lệnh shell của ứng dụng \"%1$s\"</string>
+    <string name="error_exception_received_while_executing_termux_session_command">Xảy ra ngoại lệ khi thực hiện lệnh phiên termux \"%1$s\".\nNgoại lệ: %2$s</string>
+    <string name="error_exception_received_while_executing_app_shell_command">Xảy ra ngoại lệ khi thực hiện lệnh shell của ứng dụng \"%1$s\".\nNgoại lệ: %2$s</string>
+
+
+
+    <!-- TermuxUtils -->
+    <string name="msg_report_issue">
+        Nếu bạn muốn báo cáo sự cố này, hãy sao chép nội dung báo cáo từ menu tùy chọn (3 dấu chấm ở góc trên
+        bên phải) rồi đăng một issue ở một trong các liên kết dưới đây.
+        \n\nNếu bạn đăng báo cáo văng ứng dụng của Termux, hãy mô tả rõ bạn đang làm gì gây ra lỗi và cách tái hiện
+        lỗi đó nếu có thể.
+        \n\nNếu bạn đăng issue trên GitHub, hãy đăng ở repository phù hợp với báo cáo.
+        Các issue mở hoặc email gửi kèm **ảnh chụp màn hình (một phần)** thay vì văn bản sao chép hoặc tệp báo cáo này
+        **rất có thể sẽ bị tự động đóng/xoá**. Bạn có thể xoá những thông tin riêng tư không muốn chia sẻ hoặc không
+        liên quan tới sự cố.
+        \n\nChúng tôi không hỗ trợ các công cụ/tập lệnh liên quan tới hack. Mọi câu hỏi về chúng gửi qua email,
+        GitHub hay các diễn đàn termux chính thức **rất có thể sẽ bị tự động đóng/xoá** và thậm chí có thể dẫn tới
+        **ban tạm thời hoặc vĩnh viễn**. Xem %1$s/wiki/Hacking để biết chi tiết.</string>
+
+    <string name="msg_termux_app_required_by_app">Ứng dụng %1$s cần &TERMUX_APP_NAME; để chạy các lệnh termux.</string>
+    <string name="error_termux_app_package_context_not_accessible">Không truy cập được ứng dụng &TERMUX_APP_NAME; (package context).</string>
+    <string name="error_termux_prefix_dir_path_not_accessible">Ứng dụng %1$s không truy cập được thư mục $PREFIX của ứng dụng &TERMUX_APP_NAME;.
+        Có thể do bạn chưa cài hoặc chưa thiết lập ứng dụng &TERMUX_APP_NAME;, hoặc
+        &TERMUX_APP_NAME; và %1$s có chữ ký APK khác nhau vì bạn cài hai ứng dụng từ những nguồn khác nhau.
+        Cũng có thể thư mục $PREFIX của &TERMUX_APP_NAME; \"&TERMUX_PREFIX_DIR_PATH;\" không tồn tại hoặc không có quyền đọc,
+        ghi và thực thi.</string>
+
+
+
+    <!-- Miscellaneous -->
+    <string name="action_yes">Có</string>
+    <string name="action_no">Không</string>
+    <string name="action_copy">Sao chép</string>
+    <string name="action_share">Chia sẻ</string>
+    <string name="action_cancel">Huỷ</string>
+    <string name="action_save_to_file">Lưu ra tệp</string>
+
+    <string name="msg_storage_permission_granted_on_request">Người dùng đã cấp quyền truy cập bộ nhớ khi được yêu cầu</string>
+    <string name="msg_storage_permission_not_granted_on_request">Người dùng không cấp quyền truy cập bộ nhớ khi được yêu cầu</string>
+
+
+
+    <!-- Launcher Icons -->
+    <string name="action_enable_launcher_icon">Bật biểu tượng ứng dụng</string>
+    <string name="action_disable_launcher_icon">Tắt biểu tượng ứng dụng</string>
+    <string name="msg_enabling_launcher_icon">Đang bật biểu tượng của ứng dụng %1$s trên màn hình chính</string>
+    <string name="msg_disabling_launcher_icon">Đang tắt biểu tượng của ứng dụng %1$s trên màn hình chính</string>
+    <string name="setting_launcher_icon_title">Biểu tượng ứng dụng được bật</string>
+    <string name="setting_launcher_icon_enabled_off">Biểu tượng trên màn hình chính sẽ bị ẩn.</string>
+    <string name="setting_launcher_icon_enabled_on">Biểu tượng trên màn hình chính sẽ được hiển thị. (Mặc định)</string>
+
+
+
+    <!-- Log Level -->
+    <string name="log_level_title">Mức nhật ký</string>
+    <string name="log_level_off">Tắt</string>
+    <string name="log_level_normal">Bình thường</string>
+    <string name="log_level_debug">Gỡ lỗi</string>
+    <string name="log_level_verbose">Chi tiết</string>
+    <string name="log_level_unknown">*Không xác định*</string>
+    <string name="log_level_value">Mức nhật ký logcat đã đặt thành \"%1$s\"</string>
+
+</resources>

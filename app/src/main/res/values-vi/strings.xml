@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE resources [
+    <!ENTITY TERMUX_PACKAGE_NAME "com.termux.re">
+    <!ENTITY TERMUX_APP_NAME "Termux RE">
+    <!ENTITY TERMUX_API_APP_NAME "Termux:API">
+    <!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot">
+    <!ENTITY TERMUX_FLOAT_APP_NAME "Termux:Float">
+    <!ENTITY TERMUX_STYLING_APP_NAME "Termux:Styling">
+    <!ENTITY TERMUX_TASKER_APP_NAME "Termux:Tasker">
+    <!ENTITY TERMUX_WIDGET_APP_NAME "Termux:Widget">
+    ]>
+
+<resources>
+
+    <string name="application_name">&TERMUX_APP_NAME;</string>
+    <string name="shared_user_label">Người dùng &TERMUX_APP_NAME;</string>
+
+
+
+    <!-- Termux RUN_COMMAND permission -->
+    <string name="permission_run_command_label">Chạy lệnh trong môi trường &TERMUX_APP_NAME;</string>
+    <string name="permission_run_command_description">chạy tuỳ ý các lệnh trong môi trường &TERMUX_APP_NAME;
+        và truy cập vào tệp</string>
+
+
+
+    <!-- Termux Bootstrap Packages Installation -->
+    <string name="bootstrap_installer_body">Đang cài đặt các gói bootstrap…</string>
+    <string name="bootstrap_error_title">Không thể cài đặt bootstrap</string>
+    <string name="bootstrap_error_body">&TERMUX_APP_NAME; không thể cài đặt các gói bootstrap.</string>
+    <string name="bootstrap_error_abort">Huỷ bỏ</string>
+    <string name="bootstrap_error_try_again">Thử lại</string>
+    <string name="bootstrap_error_not_primary_user_message">&TERMUX_APP_NAME; chỉ có thể chạy trên người dùng chính.
+        \nCác nhị phân bootstrap biên dịch cho &TERMUX_APP_NAME; có đường dẫn $PREFIX được định sẵn và không thể cài
+        đặt ở bất kỳ đường dẫn nào khác ngoài:\n%1$s.</string>
+    <string name="bootstrap_error_package_name_mismatch_title">Không dùng được các gói bootstrap</string>
+    <string name="bootstrap_error_package_name_mismatch_body">Bản build này của &TERMUX_APP_NAME; có tên gói là %1$s, nhưng các gói bootstrap bên trong được xây dựng cho %2$s. Các gói Termux có đường dẫn cài đặt định sẵn nên chỉ chạy được từ %3$s.
+        \n\nHãy build lại ứng dụng với các gói bootstrap được xây dựng cho %1$s (xem README), hoặc build với -PtermuxPackageName=%2$s.
+        \n\nPhiên dự phòng vẫn hoạt động. Phiên đó chạy /system/bin/sh của Android thay vì shell của Termux.</string>
+    <string name="bootstrap_error_open_failsafe_session">Phiên dự phòng</string>
+    <string name="bootstrap_error_installed_on_portable_sd">&TERMUX_APP_NAME; không thể được cài trên thẻ nhớ
+        SD rời/bên ngoài/có thể tháo rời của thiết bị.
+        \nCác nhị phân bootstrap biên dịch cho &TERMUX_APP_NAME; có đường dẫn $PREFIX được định sẵn và không thể cài
+        đặt ở bất kỳ đường dẫn nào khác ngoài:\n%1$s.</string>
+
+
+
+    <!-- Terminal Sidebar and Shortcuts -->
+    <string name="action_new_session">Phiên mới</string>
+    <string name="action_new_session_failsafe">Dự phòng</string>
+    <string name="title_max_terminals_reached">Đã đạt số terminal tối đa</string>
+    <string name="msg_max_terminals_reached">Hãy đóng bớt một số phiên đang mở trước khi tạo phiên mới.</string>
+
+    <string name="title_rename_session">Đặt tên phiên</string>
+    <string name="action_rename_session_confirm">Đặt</string>
+    <string name="title_create_named_session">Phiên mới có tên</string>
+    <string name="action_create_named_session_confirm">Tạo</string>
+
+    <string name="action_toggle_soft_keyboard">Bàn phím</string>
+
+    <string name="msg_enabling_terminal_toolbar">Đang bật thanh công cụ terminal</string>
+    <string name="msg_disabling_terminal_toolbar">Đang tắt thanh công cụ terminal</string>
+
+
+
+    <!-- Terminal Popup -->
+    <string name="action_select_url">Chọn URL</string>
+    <string name="title_select_url_dialog">Nhấn vào URL để sao chép, hoặc nhấn giữ để mở</string>
+    <string name="title_select_url_none_found">Không tìm thấy URL nào trong terminal.</string>
+    <string name="msg_select_url_copied_to_clipboard">Đã sao chép URL vào clipboard</string>
+
+    <string name="action_share_transcript">Chia sẻ bản ghi</string>
+    <string name="title_share_transcript">Bản ghi terminal</string>
+    <string name="title_share_transcript_with">Gửi bản ghi tới:</string>
+
+    <string name="action_share_selected_text">Chia sẻ văn bản đang chọn</string>
+    <string name="title_share_selected_text">Văn bản terminal</string>
+    <string name="title_share_selected_text_with">Gửi văn bản đang chọn tới:</string>
+
+    <string name="action_autofill_username">Tự điền tên người dùng</string>
+    <string name="action_autofill_password">Tự điền mật khẩu</string>
+
+    <string name="action_reset_terminal">Đặt lại</string>
+    <string name="msg_terminal_reset">Đã đặt lại terminal</string>
+
+    <string name="action_kill_process">Kết thúc tiến trình (%d)</string>
+    <string name="title_confirm_kill_process">Bạn thực sự muốn kết thúc phiên này?</string>
+
+    <string name="action_style_terminal">Kiểu hiển thị</string>
+    <string name="action_toggle_keep_screen_on">Giữ màn hình luôn bật</string>
+    <string name="action_open_help">Trợ giúp</string>
+    <string name="action_open_tools">Công cụ</string>
+    <string name="action_drawer_themes">Chủ đề</string>
+    <string name="action_drawer_settings">Cài đặt</string>
+    <string name="action_drawer_packages">Gói</string>
+    <string name="action_drawer_files">Tệp</string>
+    <string name="action_open_settings">Cài đặt</string>
+
+    <string name="action_report_issue">Báo cáo sự cố</string>
+    <string name="msg_generating_report">Đang tạo báo cáo</string>
+    <string name="msg_add_termux_debug_info">Thêm thông tin gỡ lỗi của termux vào báo cáo?</string>
+
+    <string name="error_styling_not_installed">Ứng dụng tiện ích &TERMUX_STYLING_APP_NAME; chưa được cài đặt.</string>
+    <string name="action_styling_install">Cài đặt</string>
+
+
+
+    <!-- Permissions -->
+    <string name="title_storage_permission_denied">Quyền truy cập bộ nhớ đã bị từ chối</string>
+    <string name="msg_storage_permission_denied">Android sẽ không hỏi lại quyền truy cập bộ nhớ nữa
+        vì quyền này đã bị từ chối trước đó. Để cho phép &TERMUX_APP_NAME; truy cập bộ nhớ chia sẻ, hãy mở
+        Thông tin ứng dụng -> Quyền -> \"Tệp\" (\"Tệp và phương tiện\" hoặc \"Bộ nhớ\" trên các phiên bản
+        Android cũ hơn) rồi cho phép, sau đó chạy lại `termux-setup-storage`.</string>
+    <string name="action_open_app_info">Mở Thông tin ứng dụng</string>
+
+
+
+    <!-- Termux Notifications -->
+    <string name="notification_action_exit">Thoát</string>
+    <string name="notification_action_wake_lock">Giữ wakelock</string>
+    <string name="notification_action_wake_unlock">Bỏ wakelock</string>
+
+
+
+    <!-- TermuxService -->
+    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">&TERMUX_APP_NAME; cần
+        quyền \"Hiển thị trên các ứng dụng khác\" để khởi động phiên terminal từ nền trên Android >= 10.
+        Hãy cấp quyền trong Cài đặt của &TERMUX_APP_NAME; -> &TERMUX_APP_NAME; -> Quyền, hoặc trong
+        Cài đặt Android -> Ứng dụng -> &TERMUX_APP_NAME; -> Nâng cao.</string>
+    <string name="error_termux_service_invalid_execution_command_runner">Runner của lệnh thực thi không hợp lệ khi gửi tới TermuxService: `%1$s`</string>
+    <string name="error_termux_service_unsupported_execution_command_runner">Runner của lệnh thực thi không được hỗ trợ khi gửi tới TermuxService: `%1$s`</string>
+    <string name="error_termux_service_unsupported_execution_command_shell_create_mode">Chế độ tạo shell cho lệnh thực thi không được hỗ trợ khi gửi tới TermuxService: `%1$s`</string>
+    <string name="error_termux_service_execution_command_shell_name_unset">Tên shell chưa được đặt nhưng chế độ tạo shell `%1$s` đã được truyền vào</string>
+
+
+
+    <!-- Termux RunCommandService -->
+    <string name="error_run_command_service_invalid_intent_action">Intent action không hợp lệ khi gửi tới RunCommandService: `%1$s`</string>
+    <string name="error_run_command_service_invalid_execution_command_runner">Runner của lệnh thực thi không hợp lệ khi gửi tới RunCommandService: `%1$s`</string>
+    <string name="error_run_command_service_mandatory_extra_missing">Thiếu extra bắt buộc khi gửi tới RunCommandService: \"%1$s\"</string>
+    <string name="error_run_command_service_api_help">Xem %1$s để biết thêm thông tin về cách dùng intent RUN_COMMAND.</string>
+
+
+
+    <!-- Termux File Receiver -->
+    <string name="title_file_received">Lưu tệp vào ~/downloads/</string>
+    <string name="action_file_received_edit">Sửa</string>
+    <string name="action_file_received_open_directory">Mở thư mục</string>
+
+
+
+    <!-- Miscellaneous -->
+    <string name="error_termux_service_start_failed_general">Không khởi động được TermuxService. Hãy xem logcat để đọc thông báo ngoại lệ.</string>
+    <string name="error_termux_service_start_failed_bg">Không khởi động được TermuxService khi ứng dụng đang ở nền, do các giới hạn chạy nền của Android.</string>
+
+
+
+    <!-- Termux Settings -->
+    <string name="title_activity_termux_settings">Cài đặt &TERMUX_APP_NAME;</string>
+
+    <!-- Termux App Preferences -->
+
+        <!-- Debugging Preferences -->
+        <string name="termux_debugging_preferences_title">Gỡ lỗi</string>
+        <string name="termux_debugging_preferences_summary">Tuỳ chọn dành cho việc gỡ lỗi</string>
+
+            <!-- Logging Category -->
+            <string name="termux_logging_header">Nhật ký</string>
+
+                <!-- Log Level -->
+                <string name="termux_log_level_title">Mức nhật ký</string>
+
+                <!-- Terminal View Key Logging -->
+                <string name="termux_terminal_view_key_logging_enabled_title">Ghi nhật ký phím của terminal</string>
+                <string name="termux_terminal_view_key_logging_enabled_off">Nhật ký sẽ không có mục nào cho các phím của terminal. (Mặc định)</string>
+                <string name="termux_terminal_view_key_logging_enabled_on">Nhật ký logcat sẽ có các mục cho phím của terminal.
+                    Các mục này rất dài dòng và nên tắt khi sử dụng bình thường, nếu không sẽ gây giảm hiệu năng.</string>
+
+                <!-- Plugin Error Notifications -->
+                <string name="termux_plugin_error_notifications_enabled_title">Thông báo lỗi của tiện ích</string>
+                <string name="termux_plugin_error_notifications_enabled_off">Không nhấp nháy và không gửi thông báo khi tiện ích gặp lỗi.</string>
+                <string name="termux_plugin_error_notifications_enabled_on">Hiển thị nhấp nháy và thông báo khi tiện ích gặp lỗi. (Mặc định)</string>
+
+                <!-- Crash Report Notifications -->
+                <string name="termux_crash_report_notifications_enabled_title">Thông báo báo cáo văng ứng dụng</string>
+                <string name="termux_crash_report_notifications_enabled_off">Tắt thông báo cho các báo cáo văng ứng dụng.</string>
+                <string name="termux_crash_report_notifications_enabled_on">Hiển thị thông báo cho các báo cáo văng ứng dụng. (Mặc định)</string>
+
+
+        <!-- Terminal IO Preferences -->
+
+            <!-- Keyboard Category -->
+            <string name="termux_keyboard_header">Bàn phím</string>
+
+                <!-- Soft Keyboard -->
+                <string name="termux_soft_keyboard_enabled_title">Bật bàn phím ảo</string>
+                <string name="termux_soft_keyboard_enabled_off">Bàn phím ảo sẽ bị tắt.</string>
+                <string name="termux_soft_keyboard_enabled_on">Bàn phím ảo sẽ được bật. (Mặc định)</string>
+
+                <!-- Soft Keyboard Only If No Hardware-->
+                <string name="termux_soft_keyboard_enabled_only_if_no_hardware_title">Chỉ dùng bàn phím ảo khi không có bàn phím cứng</string>
+                <string name="termux_soft_keyboard_enabled_only_if_no_hardware_off">Bàn phím ảo vẫn bật ngay cả khi
+                    đã kết nối bàn phím cứng. (Mặc định)</string>
+                <string name="termux_soft_keyboard_enabled_only_if_no_hardware_on">Bàn phím ảo chỉ bật khi
+                    không có bàn phím cứng nào được kết nối.</string>
+
+
+        <!-- Terminal View Preferences -->
+        <string name="termux_terminal_view_preferences_title">Màn hình terminal</string>
+        <string name="termux_terminal_view_preferences_summary">Tuỳ chọn cho màn hình terminal</string>
+
+            <!-- View Category -->
+            <string name="termux_terminal_view_view_header">Hiển thị</string>
+
+                <!-- Terminal View Margin Adjustment -->
+                <string name="termux_terminal_view_terminal_margin_adjustment_title">Điều chỉnh lề terminal</string>
+                <string name="termux_terminal_view_terminal_margin_adjustment_off">Việc điều chỉnh lề terminal sẽ bị tắt.</string>
+                <string name="termux_terminal_view_terminal_margin_adjustment_on">Việc điều chỉnh lề terminal sẽ được bật.
+                    Nên bật để hạn chế tình trạng bàn phím ảo che một phần các phím bổ sung/màn hình terminal.
+                    Nếu tính năng này gây nhấp nháy màn hình trên thiết bị của bạn thì hãy tắt. (Mặc định)</string>
+
+
+        <!-- Permissions Preferences -->
+        <string name="termux_permissions_preferences_title">Quyền</string>
+        <string name="termux_permissions_preferences_summary">Kiểm tra và cấp các quyền cần thiết trên những phiên bản Android mới</string>
+
+            <!-- Permissions Category -->
+            <string name="termux_permissions_header">Nhấn để cho phép, hoặc để quản lý trong cài đặt Android</string>
+
+                <!-- Notifications -->
+                <string name="termux_permission_notifications_title">Thông báo</string>
+                <string name="termux_permission_notifications_granted">Đã cho phép.</string>
+                <string name="termux_permission_notifications_not_granted">Chưa cho phép. Thông báo &TERMUX_APP_NAME;
+                    với hành động \"Thoát\" và \"Giữ wakelock\", cùng các thông báo lỗi và báo cáo văng ứng dụng
+                    sẽ không được hiển thị.</string>
+
+                <!-- Storage -->
+                <string name="termux_permission_storage_title">Bộ nhớ</string>
+                <string name="termux_permission_storage_granted">Đã cho phép. Hãy chạy `termux-setup-storage` để thiết lập
+                    thư mục ~/storage.</string>
+                <string name="termux_permission_storage_not_granted">Chưa cho phép. Quyền này cần để truy cập bộ nhớ
+                    chia sẻ, ví dụ khi chạy `termux-setup-storage`.</string>
+
+                <!-- Display over other apps -->
+                <string name="termux_permission_display_over_other_apps_title">Hiển thị trên các ứng dụng khác</string>
+                <string name="termux_permission_display_over_other_apps_granted">Đã cho phép.</string>
+                <string name="termux_permission_display_over_other_apps_not_granted">Chưa cho phép. Quyền này cần để mở
+                    phiên terminal, ứng dụng, tệp và URL từ các lệnh chạy nền, ví dụ `am start`, `termux-open`
+                    và intent RUN_COMMAND. Hãy chọn &TERMUX_APP_NAME; trong danh sách ứng dụng để cho phép.</string>
+
+                <!-- Battery optimizations -->
+                <string name="termux_permission_battery_optimizations_title">Chạy nền</string>
+                <string name="termux_permission_battery_optimizations_granted">Không bị hạn chế. Tính năng tối ưu pin
+                    đã bị tắt đối với &TERMUX_APP_NAME;.</string>
+                <string name="termux_permission_battery_optimizations_not_granted">Đang được tối ưu. Android có thể hạn chế
+                    hoặc dừng &TERMUX_APP_NAME; và các tiến trình của ứng dụng khi chạy nền, kể cả khi đang giữ wakelock.</string>
+
+
+
+    <!-- Termux:API App Preferences -->
+    <string name="termux_api_preferences_title">&TERMUX_API_APP_NAME;</string>
+    <string name="termux_api_preferences_summary">Tuỳ chọn cho ứng dụng &TERMUX_API_APP_NAME;</string>
+
+
+
+    <!-- Termux:Float App Preferences -->
+    <string name="termux_float_preferences_title">&TERMUX_FLOAT_APP_NAME;</string>
+    <string name="termux_float_preferences_summary">Tuỳ chọn cho ứng dụng &TERMUX_FLOAT_APP_NAME;</string>
+
+
+
+    <!-- Termux:Tasker App Preferences -->
+    <string name="termux_tasker_preferences_title">&TERMUX_TASKER_APP_NAME;</string>
+    <string name="termux_tasker_preferences_summary">Tuỳ chọn cho ứng dụng &TERMUX_TASKER_APP_NAME;</string>
+
+
+
+    <!-- Termux:Widget App Preferences -->
+    <string name="termux_widget_preferences_title">&TERMUX_WIDGET_APP_NAME;</string>
+    <string name="termux_widget_preferences_summary">Tuỳ chọn cho ứng dụng &TERMUX_WIDGET_APP_NAME;</string>
+
+
+
+    <!-- About Preference -->
+    <string name="about_preference_title">Giới thiệu</string>
+
+    <!-- Donate Preference -->
+    <string name="donate_preference_title">Ủng hộ</string>
+
+    <!-- Update Preferences -->
+    <string name="update_check_preference_title">Kiểm tra bản cập nhật</string>
+    <string name="update_check_preference_summary">Hiển thị thông báo khi một bản phát hành &TERMUX_APP_NAME; mới được đăng trên GitHub. Bản build release kiểm tra tối đa mỗi 6 giờ, khi terminal được mở.</string>
+    <string name="update_check_now_preference_title">Kiểm tra cập nhật ngay</string>
+    <string name="update_check_now_preference_summary">Phiên bản đã cài: %1$s</string>
+
+    <!-- Update Check -->
+    <string name="title_update_available">Có bản cập nhật</string>
+    <string name="msg_update_available">%1$s %2$s đã có bản mới, bạn đang dùng %3$s.</string>
+    <string name="action_update_later">Để sau</string>
+    <string name="action_update_skip">Bỏ qua phiên bản này</string>
+    <string name="action_update_now">Cập nhật ngay</string>
+    <string name="msg_update_available_size">Dung lượng tải về: %1$s. Bản cập nhật được xác minh trước khi cài đặt.</string>
+    <string name="title_app_updated">Đã cập nhật %1$s</string>
+    <string name="msg_app_updated">Bạn đang dùng %1$s %2$s.</string>
+    <string name="action_app_updated_whats_new">Có gì mới</string>
+    <string name="msg_update_check_running">Đang kiểm tra bản cập nhật…</string>
+    <string name="msg_update_check_up_to_date">Bạn đang dùng phiên bản mới nhất, %1$s.</string>
+    <string name="msg_update_check_failed">Không kiểm tra được bản cập nhật: %1$s</string>
+    <string name="msg_update_check_not_supported">Bản build này không có kho GitHub nào để kiểm tra cập nhật.</string>
+
+
+    <!-- Tools -->
+    <string name="title_tools">Công cụ</string>
+</resources>
