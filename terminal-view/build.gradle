@@ -24,6 +24,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    lint {
+        // Only a few strings are translated into Vietnamese, see src/main/res/values-vi.
+        disable 'MissingTranslation'
+    }
+
     publishing {
         multipleVariants {
             withSourcesJar()

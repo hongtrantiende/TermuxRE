@@ -124,7 +124,9 @@ android {
     }
 
     lint {
-        disable 'ProtectedPermissions'
+        // MissingTranslation: only the settings and tool screens are translated into Vietnamese so
+        // far, see src/main/res/values-vi.
+        disable 'ProtectedPermissions', 'MissingTranslation'
     }
 
     testOptions {

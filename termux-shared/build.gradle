@@ -41,6 +41,11 @@ android {
         buildConfig = true
     }
 
+    lint {
+        // Only part of the strings are translated into Vietnamese, see src/main/res/values-vi.
+        disable 'MissingTranslation'
+    }
+
     publishing {
         multipleVariants {
             withSourcesJar()
