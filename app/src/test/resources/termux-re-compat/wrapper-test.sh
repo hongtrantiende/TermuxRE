@@ -79,6 +79,12 @@ for name in x11-repo tur-repo termux-tools; do
     fi
     [[ ! -e "$root/args" ]]
 done
+# The command of the Termux:X11 app is the exception to termux-*.
+sed -i 's/^Package: .*/Package: termux-x11-nightly/' "$root/pkg/DEBIAN/control"
+dpkg-deb -b "$root/pkg" "$root/x11.deb"
+wrapper --unpack "$root/x11.deb"
+rewritten 0
+sed -i 's/^Package: .*/Package: termux-tools/' "$root/pkg/DEBIAN/control"
 # Our archive is handed through byte-for-byte, with the original pathname.
 rm -rf "$root/pkg/data/data/com.termux"
 mkdir -p "$root/pkg/data/data/com.termux.re/files/usr"

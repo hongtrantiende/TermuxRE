@@ -54,7 +54,9 @@ remove() {
 # Whether app-specific packages are refused and the others allowed from host $1.
 pinned() {
     grep -A2 -Fx 'Package: termux-* apt dpkg command-not-found x11-repo tur-repo' "$pins" | grep -A1 -Fx "Pin: origin $1" | grep -qFx 'Pin-Priority: -1' &&
-        grep -A2 -Fx 'Package: *' "$pins" | grep -A1 -Fx "Pin: origin $1" | grep -qFx 'Pin-Priority: 500'
+        grep -A2 -Fx 'Package: *' "$pins" | grep -A1 -Fx "Pin: origin $1" | grep -qFx 'Pin-Priority: 500' &&
+        # Only an exception if apt reads it before the pin of termux-*.
+        [[ $(grep -B1 -Fx "Pin: origin $1" "$pins" | grep '^Package: ' | head -n 1) == 'Package: termux-x11-nightly' ]]
 }
 no_layer_files() {
     local left
@@ -80,7 +82,7 @@ add tur-repo
 for host in packages.termux.dev packages-cf.termux.dev tur.kcubeterm.com; do
     pinned "$host" || fail "$host is not pinned"
 done
-[[ $(grep -c '^Package: ' "$pins") == 7 ]] || fail 'unexpected pins'
+[[ $(grep -c '^Package: ' "$pins") == 10 ]] || fail 'unexpected pins'
 # The key of TUR is only trusted for TUR.
 [[ ! -e "$p/etc/apt/trusted.gpg.d" ]] || fail 'a key is trusted for every repository'
 
