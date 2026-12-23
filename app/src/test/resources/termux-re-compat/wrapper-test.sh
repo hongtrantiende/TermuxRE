@@ -71,12 +71,22 @@ set -e
 [[ -z $(ls -A "$root/p/tmp") ]]
 cp "$root/fake-dpkg" "$root/p/bin/dpkg"
 # Protected app integrations must fail before real dpkg is called.
-sed -i 's/Package: compat-fixture/Package: termux-tools/' "$root/pkg/DEBIAN/control"
-dpkg-deb -b "$root/pkg" "$root/protected.deb"
-if wrapper --unpack "$root/protected.deb"; then
-    echo 'protected package was accepted' >&2; exit 1
-fi
-[[ ! -e "$root/args" ]]
+for name in x11-repo tur-repo termux-tools; do
+    sed -i "s/^Package: .*/Package: $name/" "$root/pkg/DEBIAN/control"
+    dpkg-deb -b "$root/pkg" "$root/protected.deb"
+    if wrapper --unpack "$root/protected.deb"; then
+        echo "protected package $name was accepted" >&2; exit 1
+    fi
+    [[ ! -e "$root/args" ]]
+done
+# The commands of two other apps are the exceptions to termux-*.
+for name in termux-api termux-x11-nightly; do
+    sed -i "s/^Package: .*/Package: $name/" "$root/pkg/DEBIAN/control"
+    dpkg-deb -b "$root/pkg" "$root/allowed.deb"
+    wrapper --unpack "$root/allowed.deb"
+    rewritten 0
+done
+sed -i 's/^Package: .*/Package: termux-tools/' "$root/pkg/DEBIAN/control"
 # Our archive is handed through byte-for-byte, with the original pathname.
 rm -rf "$root/pkg/data/data/com.termux"
 mkdir -p "$root/pkg/data/data/com.termux.re/files/usr"

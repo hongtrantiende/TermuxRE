@@ -23,6 +23,11 @@
 #   it is upgraded. And when `pkg install` fails, files/package-not-found links to the package
 #   request form for every package that the repository doesn't have, and explains that official
 #   Termux packages only work through the app's compatibility layer.
+# - x11-repo and tur-repo: their packages are built for com.termux, so they only work through the
+#   app's official packages compatibility layer. The source that upstream installs is moved to
+#   share/termux-re-official, limited to its own signing key, and termux-re-official of the app
+#   makes it an apt source when the package is installed. Removing the package removes the source.
+#   The key of TUR must be the one that was checked when this was written, see TUR_KEY_SHA256.
 #
 # - Packages are compressed with xz's strongest preset, -9e, so more of them fit in the 1 GB of
 #   GitHub Pages.
@@ -142,7 +147,8 @@ wrap_step packages/termux-tools/build.sh termux_step_post_make_install <<'EOF'
 	# termux-change-repo always offers this official mirror in its single mirror dialog.
 	sed -i '/europe\/packages\.termux\.dev")"/d' "$TERMUX_PREFIX/bin/termux-change-repo"
 
-	# The welcome message suggests root-repo and x11-repo, which don't exist in this repository.
+	# The welcome message suggests root-repo, which doesn't exist in this repository, and x11-repo,
+	# which turns on the experimental official packages compatibility layer.
 	sed -i -e '/Subscribing to additional repos/d' -e '/pkg install root-repo/d' -e '/pkg install x11-repo/d' \
 		"$TERMUX_PREFIX/etc/motd" "$TERMUX_PREFIX/etc/motd.sh"
 	sed -i -e "s|https://termux\.dev/docs|$TERMUX_RE_DOCS_URL|" -e "s|https://termux\.dev/donate|$TERMUX_RE_DONATE_URL|" \
@@ -192,6 +198,59 @@ sed -i -E "s/^TERMUX_PKG_REVISION=.*/TERMUX_PKG_REVISION=$((revision + TOOLS_REV
 	echo "TERMUX_RE_COMMUNITY_URL=\"$COMMUNITY_URL\""
 	echo "TERMUX_RE_ISSUES_URL=\"$ISSUES_URL\""
 } >> "$TOOLS_BUILD"
+
+### x11-repo and tur-repo
+# packages/tur-repo/tur.gpg, the key 43EE C3A2 9343 4331 5717  FF6F 6A5C 550C 2606 67D1 of
+# "Termux-user-repository (TUR AUTOBUILD key)". TUR names the same fingerprint in its build scripts
+# (common-files/building-system-patches/0001-import-gpg-key.patch of termux-user-repository/tur and
+# scripts/dist_handler.sh of termux-user-repository/dists). Check a new key the same way.
+TUR_KEY_SHA256=6227733673fcfeaad0d90d6b230aee6c7c4b458bf9245ec940d46565785a572b
+
+# Raise it by one more whenever the changes to these two packages change.
+OFFICIAL_REPO_REVISION_INCREASE=1
+for package in x11-repo tur-repo; do
+	build_sh="packages/$package/build.sh"
+	grep -qF "etc/apt/sources.list.d/${package%-repo}.list" "$build_sh" || fail "$package no longer installs ${package%-repo}.list"
+	for script in postinst postrm; do
+		sed -e "s|@PACKAGE@|$package|g" -e "s|@NAME@|${package%-repo}|g" "$SCRIPT_DIR/files/official-repo-$script" \
+			> "packages/$package/termux-re-$script"
+	done
+	cat >> "$build_sh" <<'EOF'
+
+# Termux RE: added by apt-repo/patch-termux-packages.sh of the Termux RE app repository. Moves the
+# source $1.list to where termux-re-official finds it, signed by the keyring $2 of the prefix.
+termux_re_move_source() {
+	local upstream="$TERMUX_PREFIX/etc/apt/sources.list.d/$1.list" source="$TERMUX_PREFIX/share/termux-re-official/$1.list"
+	mkdir -p "$TERMUX_PREFIX/share/termux-re-official"
+	sed -n "s|^deb https://|deb [signed-by=$TERMUX_PREFIX/$2] https://|p" "$upstream" > "$source"
+	[ "$(wc -l < "$source")" = 1 ] || termux_error_exit "$1.list no longer has exactly one https source"
+	rm -f "$upstream"
+}
+EOF
+	wrap_step "$build_sh" termux_step_create_debscripts <<'EOF'
+	[ "$TERMUX_PACKAGE_FORMAT" = "pacman" ] && return 0
+	local script
+	for script in postinst postrm; do
+		sed "s|@TERMUX_PREFIX@|$TERMUX_PREFIX|g" "$TERMUX_PKG_BUILDER_DIR/termux-re-$script" > "./$script"
+	done
+EOF
+	# A higher revision than the official package, which it replaces if that is installed.
+	revision="$(sed -n -E 's/^TERMUX_PKG_REVISION="?([0-9]+)"?$/\1/p' "$build_sh")"
+	sed -i -E -e '/^TERMUX_PKG_REVISION=/d' \
+		-e "s/^TERMUX_PKG_VERSION=.*/&\nTERMUX_PKG_REVISION=$((${revision:-0} + OFFICIAL_REPO_REVISION_INCREASE)) # Termux RE: raised by apt-repo\/patch-termux-packages.sh/" "$build_sh"
+	grep -qE '^TERMUX_PKG_REVISION=[0-9]+ # Termux RE' "$build_sh" || fail "Failed to raise the revision of $package"
+done
+wrap_step packages/x11-repo/build.sh termux_step_make_install <<'EOF'
+	termux_re_move_source x11 share/keyrings/termux-re-official.gpg
+EOF
+echo "TERMUX_RE_TUR_KEY_SHA256=$TUR_KEY_SHA256" >> packages/tur-repo/build.sh
+wrap_step packages/tur-repo/build.sh termux_step_make_install <<'EOF'
+	termux_re_move_source tur share/termux-re-official/tur.gpg
+	echo "$TERMUX_RE_TUR_KEY_SHA256  $TERMUX_PKG_BUILDER_DIR/tur.gpg" | sha256sum --check --quiet - || \
+		termux_error_exit "The signing key of TUR changed, check it and update TUR_KEY_SHA256 in apt-repo/patch-termux-packages.sh"
+	install -Dm600 "$TERMUX_PKG_BUILDER_DIR/tur.gpg" "$TERMUX_PREFIX/share/termux-re-official/tur.gpg"
+	rm -f "$TERMUX_PREFIX/etc/apt/trusted.gpg.d/tur.gpg"
+EOF
 
 ### command-not-found
 # Suggest the packages of the Termux RE repository, see fix-termux-packages.sh.

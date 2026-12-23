@@ -191,7 +191,7 @@ public final class RepositoryManagerActivity extends PackageBaseActivity {
             row.setOrientation(LinearLayout.HORIZONTAL);
             MaterialSwitch enabled = new MaterialSwitch(this);
             enabled.setText(R.string.feature_packages_source_enabled);
-            boolean managed = source.file.getName().equals("termux-re-official.list");
+            boolean managed = OfficialPackages.isManagedSource(source.file.getName());
             enabled.setEnabled(!managed);
             enabled.setChecked(source.enabled);
             row.addView(enabled, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));

@@ -8,8 +8,55 @@ conf="$A/apt.conf.d/90termux-re-compat"
 source="$A/sources.list.d/termux-re-official.list"
 pins="$A/preferences.d/termux-re-official"
 key="$P/share/keyrings/termux-re-official.gpg"
-case "${1:-status}" in
-on)
+# More repositories for the official prefix. The packages x11-repo and tur-repo of our repository
+# install their sources here, as x11.list and tur.list, where apt does not read them. They only
+# become apt sources together with the wrapper. The managed copies are not called x11.list: pkg
+# replaces a source of that name with the X11 repository of the selected mirror, and ours has none.
+repos="$P/share/termux-re-official"
+names=(x11 tur)
+# Exists while the layer is only on because one of those packages was installed.
+auto="$D/on-for-repos"
+
+enabled() { [[ -f "$source" && -f "$conf" && -f "$pins" && -s "$key" ]]; }
+
+# The address of the first repository in a sources file, without the scheme and a slash at the end.
+address() { sed -nE 's|^deb .*https?://([^ ]*[^ /])/* .*|\1|p' "$1" | head -n 1; }
+
+# Deletes a managed source and its downloaded lists, so apt cannot install from them anymore.
+drop_source() {
+    local uri
+    [[ -f "$1" ]] || return 0
+    uri=$(address "$1")
+    rm -f "$1"
+    [[ -z "$uri" ]] || find "$P/var/lib/apt/lists" -maxdepth 1 -type f -name "${uri//\//_}_*" -delete
+}
+
+# The pins of an official repository. App-specific packages never come from it. x11-repo and
+# tur-repo don't either: the official ones add their sources without this layer.
+# There are two exceptions, which our repository does not have. termux-x11-nightly is the command of
+# the Termux:X11 app, which does not depend on the app that runs it. termux-api can't reach the
+# Termux:API app from here, but Xfce, KDE and most other desktops depend on it through upower, and
+# work without that app like in Termux. The first pin that names a package counts.
+pin() {
+    cat <<PINS
+
+Package: termux-api termux-x11-nightly
+Pin: origin $1
+Pin-Priority: 500
+
+Package: termux-* apt dpkg command-not-found x11-repo tur-repo
+Pin: origin $1
+Pin-Priority: -1
+
+Package: *
+Pin: origin $1
+Pin-Priority: 500
+PINS
+}
+
+enable() {
+    local name uri other target
+    local -a hosts=(packages.termux.dev)
     [[ -x "$D/dpkg" && -s "$D/official.gpg" ]] || { echo 'Compatibility assets missing; enable from Package repositories first.' >&2; exit 1; }
     # Refuse a conflicting alias; never replace owner data.
     if [[ -L /data/data/com.termux.re/f ]]; then
@@ -21,19 +68,13 @@ on)
     fi
     mkdir -p "$A/apt.conf.d" "$A/sources.list.d" "$A/preferences.d" "$P/share/keyrings"
     install -m 600 "$D/official.gpg" "$key"
-    cat > "$pins.tmp" <<'PINS'
-Package: termux-* apt dpkg command-not-found
-Pin: origin packages.termux.dev
-Pin-Priority: -1
-
-Package: *
-Pin: origin riyadmondol2006.github.io
-Pin-Priority: 700
-
-Package: *
-Pin: origin packages.termux.dev
-Pin-Priority: 500
-PINS
+    for name in "${names[@]}"; do
+        [[ ! -f "$repos/$name.list" ]] || hosts+=("$(address "$repos/$name.list" | cut -d / -f 1)")
+    done
+    {
+        printf 'Package: *\nPin: origin riyadmondol2006.github.io\nPin-Priority: 700\n'
+        printf '%s\n' "${hosts[@]}" | sort -u | while read -r name; do pin "$name"; done
+    } > "$pins.tmp"
     mv "$pins.tmp" "$pins"
     # The wrapper must be given each archive. For larger installs apt otherwise passes dpkg a
     # directory of links (--recursive); without Force, apt turns that on for any dpkg >= 1.18.5.
@@ -45,17 +86,68 @@ PINS
     mv "$conf.tmp" "$conf"
     printf 'deb [signed-by=%s] https://packages.termux.dev/apt/termux-main stable main\n' "$key" > "$source.tmp"
     mv "$source.tmp" "$source"
+    # Sources last: they need the wrapper and the pins.
+    for name in "${names[@]}"; do
+        target="$A/sources.list.d/termux-re-$name.list"
+        if [[ ! -f "$repos/$name.list" ]]; then
+            drop_source "$target"
+            continue
+        fi
+        # apt refuses to run at all if a repository is configured twice with different keys.
+        uri=$(address "$repos/$name.list")
+        other=$(grep -lsE "^[[:space:]]*deb[[:space:]].*https?://${uri//./\\.}/*[[:space:]]" \
+            "$A/sources.list" "$A"/sources.list.d/*.list | grep -vxF "$target" || true)
+        if [[ -n "$other" ]]; then
+            drop_source "$target"
+            echo "$uri is already a source in $other. Remove it there, then run termux-re-official on." >&2
+            continue
+        fi
+        cp "$repos/$name.list" "$target.tmp"
+        mv "$target.tmp" "$target"
+    done
+}
+
+disable() {
+    local name
+    # Installed binaries still need the alias. Keep it and the inert command/assets.
+    drop_source "$source"
+    for name in "${names[@]}"; do drop_source "$A/sources.list.d/termux-re-$name.list"; done
+    rm -f "$conf" "$pins" "$key" "$auto"
+}
+
+case "${1:-status}" in
+on)
+    enable
+    rm -f "$auto"
     echo 'Official compatibility enabled. Run apt update.'
     ;;
 off)
-    # Installed binaries still need the alias. Keep it and the inert command/assets.
-    rm -f "$source" "$conf" "$pins" "$key"
-    # Remove stale lists so apt cannot install official packages after disabling.
-    find "$P/var/lib/apt/lists" -maxdepth 1 -type f -name 'packages.termux.dev_apt_termux-main_*' -delete
+    disable
     echo 'Official compatibility disabled. Installed packages and their path alias are retained. Run apt update.'
     ;;
 status)
-    if [[ -f "$source" && -f "$conf" && -f "$pins" && -s "$key" ]]; then echo on; else echo off; fi
+    if enabled; then echo on; else echo off; fi
+    ;;
+# Not for users: x11-repo and tur-repo run this when they are installed.
+repo-on)
+    if enabled; then
+        enable
+    else
+        enable
+        touch "$auto"
+        echo 'Turned on official compatibility: packages from the official Termux repositories are rewritten for Termux RE.'
+    fi
+    ;;
+# Not for users: x11-repo and tur-repo run this when they are updated or removed, and the app when
+# it has staged newer assets. Applies the current state, without turning the layer on.
+refresh)
+    enabled || exit 0
+    if [[ -e "$auto" && ! -f "$repos/x11.list" && ! -f "$repos/tur.list" ]]; then
+        disable
+        echo 'Turned off official compatibility again. Installed packages keep working.'
+    else
+        enable
+    fi
     ;;
 *) echo 'Usage: termux-re-official on|off|status' >&2; exit 2;;
 esac

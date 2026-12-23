@@ -1,0 +1,9 @@
+#!@TERMUX_PREFIX@/bin/sh
+# Termux RE: removes the source that the postinst of @PACKAGE@ added, with its pins and package
+# lists. The compatibility layer is turned off again if only this package had turned it on.
+case "$1" in remove|purge) ;; *) exit 0 ;; esac
+if [ -x "@TERMUX_PREFIX@/bin/termux-re-official" ]; then
+	"@TERMUX_PREFIX@/bin/termux-re-official" refresh
+fi
+rm -f "@TERMUX_PREFIX@/etc/apt/sources.list.d/termux-re-@NAME@.list"
+exit 0

@@ -44,10 +44,10 @@ public class OfficialPackagesTest {
         assertNotEquals(version, changed);
     }
 
-    @Test public void onlyAnEarlierStagingIsRefreshed() throws Exception {
+    @Test public void missingAndEarlierStagingsAreRefreshed() throws Exception {
         File directory = new File(temporary.getRoot(), "libexec/termux-re-compat");
-        // Never staged: nothing is written at app start.
-        assertFalse(OfficialPackages.isStale(directory, "new"));
+        // Never staged, like after a new installation.
+        assertTrue(OfficialPackages.isStale(directory, "new"));
         assertTrue(directory.mkdirs());
         // Staged by a version that did not record its assets.
         assertTrue(OfficialPackages.isStale(directory, "new"));
@@ -57,6 +57,14 @@ public class OfficialPackagesTest {
         OfficialPackages.writeVersion(directory, "new");
         assertFalse(OfficialPackages.isStale(directory, "new"));
         assertFalse(new File(directory, OfficialPackages.VERSION_FILE + ".tmp").exists());
+    }
+
+    @Test public void sourcesWrittenByTheCommandAreManaged() {
+        for (String name : new String[]{"termux-re-official.list", "termux-re-x11.list", "termux-re-tur.list"})
+            assertTrue(name, OfficialPackages.isManagedSource(name));
+        // A source of the user, even for the same repository.
+        for (String name : new String[]{"sources.list", "x11.list", "tur.list", "termux-re-mine.list"})
+            assertFalse(name, OfficialPackages.isManagedSource(name));
     }
 
     private static File assetDirectory() {

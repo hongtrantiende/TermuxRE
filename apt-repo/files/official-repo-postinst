@@ -1,0 +1,24 @@
+#!@TERMUX_PREFIX@/bin/sh
+# Termux RE: @PACKAGE@ adds a repository with packages for the official Termux app. They only work
+# through the official packages compatibility layer of the app, so its command adds the source.
+# See docs/official-packages.md of https://github.com/riyadmondol2006/termux-app-RE.
+[ "$1" = configure ] || exit 0
+official="@TERMUX_PREFIX@/bin/termux-re-official"
+if [ -z "$2" ]; then
+	"$official" repo-on
+else
+	# An update of the package. It doesn't turn the layer on if the user turned it off.
+	"$official" refresh
+fi
+result=$?
+if [ ! -f "@TERMUX_PREFIX@/etc/apt/sources.list.d/termux-re-@NAME@.list" ]; then
+	# The command has said why if the layer is on, like for a repository that is a source already.
+	[ $result = 0 ] && [ "$("$official" status)" = on ] && exit 0
+	echo "The packages of @PACKAGE@ are not available yet. They need the official packages"
+	echo "compatibility layer of Termux RE, which is off or too old. Update the Termux RE app if there is"
+	echo "a new version and open it once, then run: termux-re-official on && apt update"
+	exit 0
+fi
+echo "Downloading updated package list ..."
+apt update
+exit 0

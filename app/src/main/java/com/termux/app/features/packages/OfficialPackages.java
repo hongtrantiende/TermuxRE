@@ -17,6 +17,8 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
+import java.util.List;
 
 /** Asset staging is inert; only the shell command enables the source. */
 public final class OfficialPackages {
@@ -24,6 +26,10 @@ public final class OfficialPackages {
     private static final String[] ASSETS = {"dpkg", "official.gpg", "termux-re-official"};
     /** Beside the staged copies: the version of the assets they were staged and applied from. */
     static final String VERSION_FILE = "assets-version";
+
+    /** The sources that termux-re-official writes and removes: the main repository and those of x11-repo and tur-repo. */
+    private static final List<String> MANAGED_SOURCES = Arrays.asList("termux-re-official.list",
+        "termux-re-x11.list", "termux-re-tur.list");
 
     private OfficialPackages() {}
 
@@ -43,6 +49,10 @@ public final class OfficialPackages {
             && new File(prefix, "share/keyrings/termux-re-official.gpg").isFile();
     }
 
+    static boolean isManagedSource(@NonNull String fileName) {
+        return MANAGED_SOURCES.contains(fileName);
+    }
+
     /** Stages the current assets and turns the layer on or off with termux-re-official. */
     @WorkerThread
     static synchronized void setEnabled(@NonNull Context context, boolean on) throws IOException {
@@ -54,9 +64,10 @@ public final class OfficialPackages {
     }
 
     /**
-     * Replaces copies staged by an older app version, so fixes to the wrapper and keys reach people
-     * who enabled the layer before, and runs termux-re-official on again if the layer is on. Does
-     * nothing if the layer was never staged.
+     * Stages the assets if they are missing or from another app version, so that termux-re-official
+     * is there for users and for the x11-repo and tur-repo packages, and fixes to the wrapper and
+     * keys reach people who enabled the layer before. It stays off if it is off. Does nothing until
+     * the bootstrap is installed.
      */
     public static void refreshInBackground(@NonNull Context context) {
         Context appContext = context.getApplicationContext();
@@ -71,20 +82,20 @@ public final class OfficialPackages {
 
     @WorkerThread
     static synchronized void refresh(@NonNull Context context) throws IOException {
+        if (!TermuxCommandRunner.isBootstrapInstalled()) return;
         File prefix = new File(TermuxConstants.TERMUX_PREFIX_DIR_PATH);
         File directory = layerDirectory(prefix);
-        if (!directory.isDirectory()) return;
         String version = version(assets(context));
         if (!isStale(directory, version)) return;
         stage(context, prefix);
-        if (enabled(prefix)) run(context, "on");
+        if (enabled(prefix)) run(context, "refresh");
         // Only now: if running the command failed, the next start tries again.
         writeVersion(directory, version);
     }
 
-    /** Whether the layer was staged before, from assets other than {@code version}. */
+    /** Whether the layer was never staged, or from assets other than {@code version}. */
     static boolean isStale(@NonNull File directory, @NonNull String version) {
-        return directory.isDirectory() && !version.equals(readVersion(directory));
+        return !version.equals(readVersion(directory));
     }
 
     /** A digest of the names and contents of the bundled assets. */
