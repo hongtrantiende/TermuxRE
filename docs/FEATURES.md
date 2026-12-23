@@ -241,14 +241,15 @@ Split screen shows two terminal sessions side by side or one above the other, de
 **Main actions:**
 
 - Choose an existing session or create a new one for the second pane.
-- Tap a pane to focus it and drag the divider to resize the panes.
-- Use the divider or **Tools** options to choose a session, focus the other pane, swap panes or close the split.
+- Tap a pane to focus it.
+- Drag the divider, the thin line with a handle between the panes, to resize them. Touching anywhere on the line works, not only on the handle. The handle grows and changes colour while it is touched, and the line shows where the panes will meet while it is dragged.
+- Tap the divider, or use the **Tools** options, to choose a session, focus the other pane, swap panes or close the split.
 
 **Shortcuts:** `Ctrl+Shift+O` opens split screen.
 
 **Related settings:** The split ratio and secondary session are saved when session restoration is enabled.
 
-**Limits:** Closing the split does not close the other session. The eight-session limit still applies.
+**Limits:** Closing the split does not close the other session. The eight-session limit still applies. Split screen has two panes. When the panes are one above the other, the left edge of the divider does not react to touches, so a swipe from the left edge still opens the drawer.
 
 ### Enhanced copy and paste
 
@@ -359,6 +360,7 @@ The custom keyboard editor changes the extra-keys rows with a live preview. It s
 - Choose an extra-keys style: `default`, `arrows-only`, `arrows-all`, `all` or `none`.
 - Use **Add row**, **Move row up** and **Remove row** to arrange rows.
 - Use **Add key**, **Move key left**, **Move key right**, **Edit key** and **Remove** to arrange keys.
+- Tap **Add SHIFT key** to add a `SHIFT` key in one step. With the default keys it goes next to `CTRL` and `ALT`, and both rows keep seven keys so the keys stay the same size: `PGDN` becomes a swipe up on `PGUP`. With your own layout it is added after `ALT`, or after `CTRL`, or at the end of the last row, and you can move it like any other key.
 - Set a key or literal text, a space-separated macro, an optional display label, and a swipe-up key, text or macro.
 - Tap **Save and reload** to save and apply the keyboard.
 
@@ -366,7 +368,7 @@ The custom keyboard editor changes the extra-keys rows with a live preview. It s
 
 **Related settings:** Saving writes `extra-keys` and `extra-keys-style` in `~/.termux/termux.properties`. Unrelated properties are preserved.
 
-**Limits:** The previous properties file is saved as `termux.properties.bak`. If the file changes elsewhere while the editor is open, the editor detects the conflict rather than silently overwriting it. Macros use the extra-keys parser's space-separated syntax, such as `CTRL c`.
+**Limits:** The previous properties file is saved as `termux.properties.bak`. If the file changes elsewhere while the editor is open, the editor detects the conflict rather than silently overwriting it. Macros use the extra-keys parser's space-separated syntax, such as `CTRL c`. The default keys have no `SHIFT` key and stay as they are until you add one and save.
 
 ### Command history
 
@@ -648,7 +650,7 @@ Programs that ask for it get keys such as `Shift+Enter`, `Ctrl+Enter` and `Ctrl+
 
 **Main actions:**
 
-- With a hardware keyboard, or the extra keys' `SHIFT`, `CTRL` and `ALT` buttons, press `Enter`, `Tab`, `Backspace` or `Escape` with a modifier.
+- With a hardware keyboard, or the extra keys' `SHIFT`, `CTRL` and `ALT` buttons, press `Enter`, `Tab`, `Backspace` or `Escape` with a modifier. The default extra keys have no `SHIFT` button; add one with **Add SHIFT key** in the [custom keyboard editor](#custom-keyboard-editor).
 - `Ctrl` and `Alt` combinations with letters, digits and `` ` - = [ ] \ ; ' , . / `` are sent so the program can tell them apart, for example `Ctrl+I` from `Tab`.
 
 **Shortcuts:** None of the app's own.
